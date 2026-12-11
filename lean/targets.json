@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-003031-4B41-WuConjectureSevenOnLeastPrimeFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$. Prove that\n$$\na(300n+68)=2251 \\qquad\\text{whenever } n\\not\\equiv 19\\pmod{29}.\n$$",
+          "title": "Wu’s Conjecture 7 on least prime factors in OEIS A248802",
+          "value": "Determines the least prime factor on a specified arithmetic progression outside one residue class of its parameter."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明\n$$\na(300n+68)=2251\\qquad(n\\not\\equiv 19\\pmod{29}).\n$$",
+          "title": "吴的 OEIS A248802 第七猜想：最小素因子",
+          "value": "确定一条指定等差数列上的最小素因子，参数排除一个同余类。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chai Wah Wu"
+        ],
+        "locator": "Comments, Conjecture 7 in Chai Wah Wu’s July 13, 2026 entry, with the sequence definition and index offset in the same record.",
+        "path": "README.md",
+        "prior_credit": "Chai Wah Wu posed Conjecture 7 in 2026. Arkadiusz Wesolowski contributed the sequence entry in 2014.",
+        "revision": "6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
+        "sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2"
+      },
+      "state": "preparing",
+      "target_digest": "381e4504901d7c0087b4f3f2ba55e28e3de9687b5885e9ed3e5dd2ff9810b413"
+    }
+  }
 }
