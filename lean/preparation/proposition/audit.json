@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS offset is zero and the substituted index begins at 68. The integer whose factor is requested is always greater than one.",
+      "clause": "sequence-definition",
+      "conclusion": "The substituted Nat.minFac expression gives exactly the sequence value at the required index in the original definition.",
+      "definitions": "Nat.minFac denotes the least prime factor of the nested exponential integer. Two is added inside the outer exponent and three is added outside the outer power.",
+      "dependencies": "Mathlib provides natural-number exponentiation, addition, multiplication and Nat.minFac. The sequence definition is inlined at the required index.",
+      "hypotheses": "The definition applies at all natural indices. The conjecture imposes its residue hypothesis separately on the parameter n.",
+      "nonvacuity": "The two powers of two are positive natural integers, and addition of three ensures that the argument of Nat.minFac exceeds one.",
+      "quantifiers": "The sequence is defined at each natural index. Substitution of the index 300 times n plus 68 yields the term for each quantified n.",
+      "scope_and_credit": "The definition is OEIS A248802 line 154, and the zero offset is line 280. Arkadiusz Wesolowski is credited for the entry on line 283.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero, the index is 68 and the remainder is zero. The source explicitly lists the value 2251 at index 68.",
+      "clause": "parameter-domain",
+      "conclusion": "The equality is asserted for every natural parameter that passes the residue test, including the least admissible parameter zero.",
+      "definitions": "The progression parameter n determines the index given by 300 times n plus 68, as in the source sentence.",
+      "dependencies": "Natural numbers and their arithmetic are supplied by Lean and Mathlib. The target introduces no further parameter-domain restriction.",
+      "hypotheses": "The natural-number type enforces the lower bound zero. The sole further hypothesis is the residue exclusion in the conjecture.",
+      "nonvacuity": "Parameter zero satisfies the congruence exclusion, establishing that the admissible domain is nonempty independently of the conjecture.",
+      "quantifiers": "The universal binder over natural numbers covers every nonnegative integer n, including zero, with no finite upper bound.",
+      "scope_and_credit": "The zero-based index and neighboring conjectures support the nonnegative parameter convention. Wu separately posed Conjecture 7 on July 13, 2026.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameters 19, 48 and all other members of that residue class are excluded. Parameters zero and 29 are admitted.",
+      "clause": "residue-hypothesis",
+      "conclusion": "The implication makes the least-prime-factor equality obligatory at every parameter satisfying the residue test.",
+      "definitions": "Natural remainder modulo 29 lies from zero through 28. Its inequality with 19 is precisely the source noncongruence condition.",
+      "dependencies": "The natural remainder operation implements the source noncongruence because 19 is a canonical remainder for the positive modulus 29.",
+      "hypotheses": "The hypothesis excludes exactly the parameters whose remainder upon division by 29 is 19. No preceding conjecture coverage condition occurs.",
+      "nonvacuity": "Every multiple of 29 has remainder zero, giving infinitely many admissible parameters including zero.",
+      "quantifiers": "The residue condition occurs within the universal quantification, testing each natural parameter independently.",
+      "scope_and_credit": "The conditional clause corresponds directly to Wu’s separately numbered Conjecture 7 on line 217 of the OEIS source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At parameter zero the index is 68, and the least prime factor at that index is listed in the source. The excluded residue class has no asserted value.",
+      "clause": "least-factor-equality",
+      "conclusion": "Equality to 2251 represents both divisibility and minimality of the least prime factor. The target has the positive conjecture direction.",
+      "definitions": "The sequence symbol is expanded as Nat.minFac of the nested exponent with index 300 times n plus 68.",
+      "dependencies": "The target requires only Mathlib and the arithmetic definition of the sequence. The fixed Conjecture 6 declaration concerns different indices and a different factor.",
+      "hypotheses": "The antecedent is solely the congruence exclusion on the parameter n. No prime-divisibility assumption has been added.",
+      "nonvacuity": "The factored integer is greater than one at all natural indices, and parameter zero supplies an admissible instance of the equality obligation.",
+      "quantifiers": "The exact indexed equality is required for every natural n satisfying the antecedent, with no bound on the progression.",
+      "scope_and_credit": "The equality is the full conclusion of Wu’s July 13, 2026 conjecture. The earlier separately numbered conjectures have distinct mathematical obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d5b4637588689f6e62fd2929e9f2139289f52c81d7071bc0f6715d792fbb6ce",
+  "repository": "lean4human/L4H-20261211-003031-4B41-WuConjectureSevenOnLeastPrimeFactors",
+  "reviewer_operation": "site-review-RHuv6E3_ciIRRR9_Za8V7B3tIPam4hmrtOnMqy-SWSo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the complete Conjecture 7 sentence at line 217 with the sequence definition at line 154, the zero offset at line 280, and the contributor at line 283. The frozen README preserves the definition, parameter domain, residue exclusion, index progression and exact least-prime-factor equality. The frozen Lean target inlines the definition with a universal natural-number binder, remainder condition and positive equality. Chai Wah Wu is credited for the independently numbered conjecture. Both decoded languages carry the full mathematical conditions.",
+  "source_digest": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2",
+  "target_id": "proposition"
+}
