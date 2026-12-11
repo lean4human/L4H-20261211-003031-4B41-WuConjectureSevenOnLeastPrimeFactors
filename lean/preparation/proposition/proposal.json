@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$.",
+      "id": "sequence-definition",
+      "lean_fragment": "Nat.minFac ((2 : ℕ) ^ ((2 : ℕ) ^ (300 * n + 68) + 2) + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $n$ ranges over all nonnegative integers, including $0$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ n : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\text{whenever } n\\not\\equiv 19\\pmod{29}",
+      "id": "residue-hypothesis",
+      "lean_fragment": "n % 29 ≠ 19 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(300n+68)=2251",
+      "id": "least-factor-equality",
+      "lean_fragment": "Nat.minFac ((2 : ℕ) ^ ((2 : ℕ) ^ (300 * n + 68) + 2) + 3) = 2251",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the full universal equality to 2251 using natural-number arithmetic and the least prime factor. The progression begins at index 68, advances by 300, and excludes parameters with remainder 19 on division by 29.",
+      "credit": "Chai Wah Wu proposed Conjecture 7 in the comments of OEIS A248802 on July 13, 2026. Arkadiusz Wesolowski contributed the original sequence entry in October 2014.",
+      "motivation": "The sequence of least prime factors of doubly exponential integers exhibits regular patterns along arithmetic progressions. Wu asks for an exact constant value along another progression after excluding a single residue class of its parameter.",
+      "statement": "For each nonnegative integer $k$, let $a(k)$ be the least prime factor of $2^{2^k+2}+3$. Prove that\n$$\na(300n+68)=2251 \\qquad\\text{whenever } n\\not\\equiv 19\\pmod{29}.\n$$",
+      "title": "Wu’s Conjecture 7 on least prime factors in OEIS A248802"
+    },
+    "zh": {
+      "contribution": "目标用自然数运算和最小素因子表达完整的全称等式。下标从68开始，每次增加300，排除除以29余19的参数，其余参数对应的最小素因子均应为2251。",
+      "credit": "Chai Wah Wu 于2026年7月13日在 OEIS A248802 评论栏提出第七猜想。Arkadiusz Wesolowski 于2014年10月贡献该数列条目。",
+      "motivation": "双重指数型正整数的最小素因子在某些等差下标上呈现规律。吴提出在排除一个参数同余类后，另一条等差下标上的最小素因子也恒为给定值的猜想。",
+      "statement": "对每个非负整数 $k$，令 $a(k)$ 为 $2^{2^k+2}+3$ 的最小素因子。证明\n$$\na(300n+68)=2251\\qquad(n\\not\\equiv 19\\pmod{29}).\n$$",
+      "title": "吴的 OEIS A248802 第七猜想：最小素因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-003031-4B41-WuConjectureSevenOnLeastPrimeFactors",
+  "review_scope": {
+    "boundary_cases": "Parameter zero gives index 68 and is admitted. Parameters with remainder 19 modulo 29 are excluded. Every other natural parameter remains in scope, without an upper bound.",
+    "correspondence": {
+      "conclusion": "At index 300 times n plus 68 the exact least prime factor of the defining integer equals 2251 for every admissible parameter.",
+      "correspondence": "The frozen Lean definition quantifies over natural n, uses the remainder inequality as an antecedent, substitutes the progressive index in the nested powers, and states equality through Nat.minFac.",
+      "definitions": "At every natural index the term is the least prime factor of two raised to the exponent formed by two raised to that index plus two, with three added outside the outer power.",
+      "hypotheses": "The natural parameter n ranges from zero upward and its only additional condition requires the remainder modulo 29 to differ from 19.",
+      "reviewer": "site-review-RHuv6E3_ciIRRR9_Za8V7B3tIPam4hmrtOnMqy-SWSo",
+      "scope": "The frozen target is the entire independently posed seventh conjecture. The other numbered conjectures are separate questions. The source credits Wu as proposer.",
+      "source_statement": "OEIS A248802 comments, Conjecture 7, Chai Wah Wu, July 13, 2026, frozen HTML line 217. The sequence definition and zero offset are on lines 154 and 280."
+    },
+    "dependencies": "The target imports Mathlib and uses natural arithmetic, remainder and Nat.minFac. The definition is from the frozen OEIS source, with no previous theorem assumed in the proposition.",
+    "domains": "Both index and progression parameter are natural numbers, consistent with the zero offset and neighboring natural-parameter conjectures. Both powers are natural-number powers.",
+    "nonvacuity": "Parameter zero satisfies the antecedent and each integer whose least prime factor is requested exceeds one. The equality therefore has ordinary least-prime-factor semantics.",
+    "preparer": "site-publication-6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
+    "reviewer": "site-review-RHuv6E3_ciIRRR9_Za8V7B3tIPam4hmrtOnMqy-SWSo",
+    "source_sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2",
+    "target_digest": "381e4504901d7c0087b4f3f2ba55e28e3de9687b5885e9ed3e5dd2ff9810b413"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "Comments, Conjecture 7 in Chai Wah Wu’s July 13, 2026 entry, with the sequence definition and index offset in the same record.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed Conjecture 7 in 2026. Arkadiusz Wesolowski contributed the sequence entry in 2014.",
+    "revision": "6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
+    "sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2"
+  },
+  "source_digest": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2",
+  "sources": {
+    "README.md": {
+      "sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, n % 29 ≠ 19 →\n    Nat.minFac ((2 : ℕ) ^ ((2 : ℕ) ^ (300 * n + 68) + 2) + 3) = 2251\n",
+    "state": "preparing",
+    "target_digest": "381e4504901d7c0087b4f3f2ba55e28e3de9687b5885e9ed3e5dd2ff9810b413"
+  },
+  "target_id": "proposition"
+}
