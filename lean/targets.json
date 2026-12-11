@@ -24,6 +24,30 @@
           "value": "确定一条指定等差数列上的最小素因子，参数排除一个同余类。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameter zero gives index 68 and is admitted. Parameters with remainder 19 modulo 29 are excluded. Every other natural parameter remains in scope, without an upper bound.",
+        "correspondence": {
+          "conclusion": "At index 300 times n plus 68 the exact least prime factor of the defining integer equals 2251 for every admissible parameter.",
+          "correspondence": "The frozen Lean definition quantifies over natural n, uses the remainder inequality as an antecedent, substitutes the progressive index in the nested powers, and states equality through Nat.minFac.",
+          "definitions": "At every natural index the term is the least prime factor of two raised to the exponent formed by two raised to that index plus two, with three added outside the outer power.",
+          "hypotheses": "The natural parameter n ranges from zero upward and its only additional condition requires the remainder modulo 29 to differ from 19.",
+          "reviewer": "site-review-RHuv6E3_ciIRRR9_Za8V7B3tIPam4hmrtOnMqy-SWSo",
+          "scope": "The frozen target is the entire independently posed seventh conjecture. The other numbered conjectures are separate questions. The source credits Wu as proposer.",
+          "source_statement": "OEIS A248802 comments, Conjecture 7, Chai Wah Wu, July 13, 2026, frozen HTML line 217. The sequence definition and zero offset are on lines 154 and 280."
+        },
+        "dependencies": "The target imports Mathlib and uses natural arithmetic, remainder and Nat.minFac. The definition is from the frozen OEIS source, with no previous theorem assumed in the proposition.",
+        "domains": "Both index and progression parameter are natural numbers, consistent with the zero offset and neighboring natural-parameter conjectures. Both powers are natural-number powers.",
+        "evidence": {
+          "audit_sha256": "4d60257579832981918c027f67115295522c81cc5a02c95b6745bf779c6db66d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d5b4637588689f6e62fd2929e9f2139289f52c81d7071bc0f6715d792fbb6ce"
+        },
+        "nonvacuity": "Parameter zero satisfies the antecedent and each integer whose least prime factor is requested exceeds one. The equality therefore has ordinary least-prime-factor semantics.",
+        "preparer": "site-publication-6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
+        "reviewer": "site-review-RHuv6E3_ciIRRR9_Za8V7B3tIPam4hmrtOnMqy-SWSo",
+        "source_sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2",
+        "target_digest": "381e4504901d7c0087b4f3f2ba55e28e3de9687b5885e9ed3e5dd2ff9810b413"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "6ae5e560f197a887572e8a3cc103ad0a5eaf884d",
         "sha256": "3a960ae3eea16f19be17d6d5c0b39275661425e81f8f6ff9c109ab4cf7311ed2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "381e4504901d7c0087b4f3f2ba55e28e3de9687b5885e9ed3e5dd2ff9810b413"
     }
   }
